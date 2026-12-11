@@ -233,6 +233,30 @@ function cleanHtml(raw, ctx) {
 }
 
 function addAnchors(html) {
+  // Proper nouns: palabras que aparecen capitalizadas a mitad de frase en los párrafos
+  const proper = new Set();
+  const lowerSeen = new Set();
+  for (const m of html.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+    const t = stripTags(m[1]);
+    for (const w of t.matchAll(/[^.!?¿¡:]\s([A-ZÁÉÍÓÚÑ][\wáéíóúñü-]+)/g)) proper.add(w[1]);
+    for (const w of t.matchAll(/\b([a-záéíóúñü][\wáéíóúñü-]+)/g)) lowerSeen.add(w[1]);
+  }
+  for (const w of [...proper]) if (lowerSeen.has(w.toLowerCase())) proper.delete(w);
+  const KEEP = /^(EN|ECE|R129|R44|ISOFIX|i-Size|IATA|DNI|DGT|AENA|UE|OMS|AEP|SIDS|TOG|UPF|UV)$/;
+  const sentence = (txt) => {
+    const ws = txt.split(/\s+/);
+    const long = ws.filter((w) => w.replace(/[^\wáéíóúñüÁÉÍÓÚÑ]/g, '').length > 3);
+    const caps = long.filter((w) => /^[¿¡"(«]*[A-ZÁÉÍÓÚÑ]/.test(w)).length;
+    if (ws.length < 3 || !long.length || caps / long.length < 0.6) return txt;
+    let first = true;
+    return ws.map((w) => {
+      const core = w.replace(/^[¿¡"(«]+/, '');
+      const out = first || KEEP.test(core.replace(/[^\w-]/g, '')) || proper.has(core.replace(/[^\wáéíóúñüÁÉÍÓÚÑ-]/g, '')) || /^[A-Z0-9]{2,}$/.test(core) ? w : w.toLowerCase();
+      first = /[:.?!]$/.test(w);
+      return out;
+    }).join(' ');
+  };
+  html = html.replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (m, tg, inner) => (/<[a-z]/i.test(inner) ? m : `<${tg}>${sentence(inner.trim())}</${tg}>`));
   const used = new Set();
   const toc = [];
   const out = html.replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (m, tg, inner) => {

@@ -188,7 +188,7 @@ export default function StrollerSelector() {
   }, [age, terrain, trunk, budget, twins]);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.05fr_1fr]">
+    <div className="grid gap-8 lg:grid-cols-[1.15fr_0.9fr]">
       {/* Formulario de criterios */}
       <div className="rounded-3xl border border-[var(--line)] bg-white p-6 shadow-xs sm:p-8">
         <h2 className="font-display text-xl font-extrabold text-bc-ink sm:text-2xl">
@@ -200,17 +200,17 @@ export default function StrollerSelector() {
             <p className="font-display text-sm font-bold text-bc-ink">
               1. Edad y peso del bebé
             </p>
-            <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
+            <div className="mt-2.5 grid auto-rows-fr gap-2 sm:grid-cols-3">
               {[
                 { id: "newborn", label: "Recién nacido (0–6 m)" },
                 { id: "mid", label: "6–18 meses (< 13 kg)" },
-                { id: "toddler", label: "18+ meses (o > 15 kg)" },
+                { id: "toddler", label: "18+ meses (> 15 kg)" },
               ].map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setAge(opt.id as AgeStage)}
-                  className={`cursor-pointer rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition sm:text-sm ${
+                  className={`flex h-full min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border px-3 py-2.5 text-center text-xs font-bold transition xl:text-[13px] ${
                     age === opt.id
                       ? "border-bc-sky bg-bc-sky-soft text-bc-sky-deep"
                       : "border-[var(--line)] bg-white text-bc-ink hover:border-bc-sky/60"
@@ -226,7 +226,7 @@ export default function StrollerSelector() {
             <p className="font-display text-sm font-bold text-bc-ink">
               2. Uso principal
             </p>
-            <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
+            <div className="mt-2.5 grid auto-rows-fr gap-2 sm:grid-cols-3">
               {[
                 { id: "city", label: "Ciudad y aceras" },
                 { id: "terrain", label: "Campo / adoquines" },
@@ -236,7 +236,7 @@ export default function StrollerSelector() {
                   key={opt.id}
                   type="button"
                   onClick={() => setTerrain(opt.id as Terrain)}
-                  className={`cursor-pointer rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition sm:text-sm ${
+                  className={`flex h-full min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border px-3 py-2.5 text-center text-xs font-bold transition xl:text-[13px] ${
                     terrain === opt.id
                       ? "border-bc-sky bg-bc-sky-soft text-bc-sky-deep"
                       : "border-[var(--line)] bg-white text-bc-ink hover:border-bc-sky/60"
@@ -252,7 +252,7 @@ export default function StrollerSelector() {
             <p className="font-display text-sm font-bold text-bc-ink">
               3. Tamaño del maletero del coche
             </p>
-            <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
+            <div className="mt-2.5 grid auto-rows-fr gap-2 sm:grid-cols-3">
               {[
                 { id: "small", label: "Pequeño (< 320 L)" },
                 { id: "medium", label: "Mediano (320–450 L)" },
@@ -262,7 +262,7 @@ export default function StrollerSelector() {
                   key={opt.id}
                   type="button"
                   onClick={() => setTrunk(opt.id as TrunkSize)}
-                  className={`cursor-pointer rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition sm:text-sm ${
+                  className={`flex h-full min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border px-3 py-2.5 text-center text-xs font-bold transition xl:text-[13px] ${
                     trunk === opt.id
                       ? "border-bc-sky bg-bc-sky-soft text-bc-sky-deep"
                       : "border-[var(--line)] bg-white text-bc-ink hover:border-bc-sky/60"
@@ -278,7 +278,7 @@ export default function StrollerSelector() {
             <p className="font-display text-sm font-bold text-bc-ink">
               4. Rango de presupuesto
             </p>
-            <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
+            <div className="mt-2.5 grid auto-rows-fr gap-2 sm:grid-cols-3">
               {[
                 { id: "budget", label: "Económico" },
                 { id: "mid", label: "Gama media" },
@@ -288,7 +288,7 @@ export default function StrollerSelector() {
                   key={opt.id}
                   type="button"
                   onClick={() => setBudget(opt.id as Budget)}
-                  className={`cursor-pointer rounded-xl border px-3 py-2.5 text-left text-xs font-bold transition sm:text-sm ${
+                  className={`flex h-full min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border px-3 py-2.5 text-center text-xs font-bold transition xl:text-[13px] ${
                     budget === opt.id
                       ? "border-bc-sky bg-bc-sky-soft text-bc-sky-deep"
                       : "border-[var(--line)] bg-white text-bc-ink hover:border-bc-sky/60"
@@ -304,11 +304,11 @@ export default function StrollerSelector() {
             <p className="font-display text-sm font-bold text-bc-ink">
               5. ¿Gemelos o dos bebés de edad cercana?
             </p>
-            <div className="mt-2.5 grid grid-cols-2 gap-2">
+            <div className="mt-2.5 grid auto-rows-fr grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setTwins(false)}
-                className={`cursor-pointer rounded-xl border px-4 py-2.5 text-sm font-bold transition ${
+                className={`flex h-full min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border px-4 py-2.5 text-xs font-bold transition xl:text-sm ${
                   !twins
                     ? "border-bc-sky bg-bc-sky-soft text-bc-sky-deep"
                     : "border-[var(--line)] bg-white text-bc-ink"
@@ -319,7 +319,7 @@ export default function StrollerSelector() {
               <button
                 type="button"
                 onClick={() => setTwins(true)}
-                className={`cursor-pointer rounded-xl border px-4 py-2.5 text-sm font-bold transition ${
+                className={`flex h-full min-h-[44px] cursor-pointer items-center justify-center whitespace-nowrap rounded-xl border px-4 py-2.5 text-xs font-bold transition xl:text-sm ${
                   twins
                     ? "border-bc-sky bg-bc-sky-soft text-bc-sky-deep"
                     : "border-[var(--line)] bg-white text-bc-ink"
@@ -379,7 +379,7 @@ export default function StrollerSelector() {
           <AmazonButton
             queryES={result.amazonQueryES}
             queryUS={result.amazonQueryUS}
-            label="Explorar modelos de este tipo en Amazon"
+            label="Explorar modelos"
             className="btn btn-mint w-full text-sm"
             showStoreName
           />

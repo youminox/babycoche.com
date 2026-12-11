@@ -213,30 +213,30 @@
   /* Scroll reveal: solo oculto cuando <html> tiene .js para garantizar visibilidad sin JS */
   html.js [data-reveal] {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform: translateY(16px);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   html.js [data-reveal].is-in {
     opacity: 1;
     transform: none;
   }
   html.js [data-reveal-delay="1"] {
-    transition-delay: 0.07s;
+    transition-delay: 0.05s;
   }
   html.js [data-reveal-delay="2"] {
-    transition-delay: 0.14s;
+    transition-delay: 0.1s;
   }
   html.js [data-reveal-delay="3"] {
-    transition-delay: 0.21s;
+    transition-delay: 0.15s;
   }
 
   /* Split text: solo animado cuando <html> tiene .js */
   html.js .split > span {
     display: inline-block;
     opacity: 0;
-    transform: translateY(0.45em);
-    transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
-    transition-delay: calc(var(--i, 0) * 38ms);
+    transform: translateY(0.3em);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(min(var(--i, 0), 8) * 24ms);
   }
   html.js .split.is-in > span {
     opacity: 1;
@@ -369,13 +369,78 @@
     color: #fff;
     background: var(--bc-sky);
   }
-  .prose-bc figure.bc-table-wrap,
-  .prose-bc figure {
+  .bc-table-outer {
+    position: relative;
     margin: 1.75rem 0;
+  }
+  .bc-table-hint {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    margin: 0 0 0.45rem;
+    font-family: var(--display);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--bc-sky-deep);
+  }
+  @media (min-width: 768px) {
+    .bc-table-outer:not(.is-scrollable) .bc-table-hint {
+      display: none;
+    }
+  }
+  .bc-table-outer.is-scrollable::after,
+  .bc-table-outer::after {
+    content: "";
+    position: absolute;
+    top: 1.7rem;
+    right: 1px;
+    bottom: 1px;
+    width: 28px;
+    border-radius: 0 18px 18px 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.94));
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.2s ease;
+  }
+  @media (min-width: 768px) {
+    .bc-table-outer:not(.is-scrollable)::after {
+      opacity: 0;
+    }
+  }
+  .bc-table-outer.is-scrolled-end::after {
+    opacity: 0;
+  }
+  .prose-bc figure.bc-table-wrap,
+  .prose-bc figure,
+  figure.bc-table-wrap {
+    margin: 0;
     overflow-x: auto;
     border-radius: 18px;
     border: 1px solid var(--line);
     background: #fff;
+    -webkit-overflow-scrolling: touch;
+  }
+  .prose-bc > figure {
+    margin: 1.75rem 0;
+  }
+  @media (max-width: 767px) {
+    .bc-table-wrap th:first-child,
+    .bc-table-wrap td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      box-shadow: 2px 0 8px -4px rgba(13, 24, 40, 0.16);
+    }
+    .bc-table-wrap th:first-child {
+      background: var(--bc-sky-soft);
+    }
+    .bc-table-wrap tbody tr td:first-child {
+      background: #ffffff;
+    }
+    .bc-table-wrap tbody tr:nth-child(even) td:first-child {
+      background: #f7fbfe;
+    }
   }
   .prose-bc table {
     width: 100%;

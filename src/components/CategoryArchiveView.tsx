@@ -7,7 +7,7 @@ import Pagination from "./Pagination";
 import { CategoryIcon } from "./Icons";
 import type { ArticleIndexEntry, Category } from "@/lib/content";
 import { findArticlesByKeywords } from "@/lib/content";
-import { PER_PAGE, SITE_URL, TOOL_LINKS } from "@/lib/site";
+import { PER_PAGE, pluralize, SITE_URL, TOOL_LINKS } from "@/lib/site";
 
 const SILO_FALLBACK_KEYWORDS: Record<string, string[]> = {
   "coches-de-bebe": ["coche", "cochecito", "3-en-1", "moises", "recien-nacido"],
@@ -89,7 +89,7 @@ export default function CategoryArchiveView({
                   <CategoryIcon name={category.icon} className="h-4 w-4" />
                   <span>
                     {totalCount > 0
-                      ? `${totalCount} ${totalCount === 1 ? "guía" : "guías"} · Página ${page} de ${totalPages}`
+                      ? `${pluralize(totalCount, "guía", "guías")} · Página ${page} de ${totalPages}`
                       : "Sección en desarrollo"}
                   </span>
                 </div>

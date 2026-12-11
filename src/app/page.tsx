@@ -15,7 +15,7 @@ import {
   getHomePopularArticles,
   getIndexableArticles,
 } from "@/lib/content";
-import { SITE_URL, TOOL_LINKS } from "@/lib/site";
+import { pluralize, SITE_URL, TOOL_LINKS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -170,7 +170,7 @@ export default function HomePage() {
               <div className="mt-8 flex flex-wrap gap-2 text-xs text-white/80">
                 <span className="chip">EN 1888-1 / EN 1888-2</span>
                 <span className="chip">ECE R129 i-Size</span>
-                <span className="chip">{totalArticles} guías publicadas</span>
+                <span className="chip">{pluralize(totalArticles, "guía publicada", "guías publicadas")}</span>
               </div>
             </div>
 
@@ -326,7 +326,7 @@ export default function HomePage() {
                               : "bg-bc-cream text-[#7c4d17]"
                         }`}
                       >
-                        {count > 0 ? `${count} guías` : "En preparación"}
+                        {count > 0 ? pluralize(count, "guía", "guías") : "En preparación"}
                       </span>
                     </div>
 

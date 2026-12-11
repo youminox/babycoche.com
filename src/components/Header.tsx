@@ -49,33 +49,42 @@ export default function Header({ variant = "light" }: { variant?: "light" | "dar
           : "border-b border-[var(--line)]/70 bg-white/95 text-bc-ink shadow-[0_8px_28px_-22px_rgba(13,24,40,0.45)] backdrop-blur-xl"
       }`}
     >
-      <div className="wrap flex h-[68px] items-center justify-between gap-4">
-        <Link href="/" aria-label="BabyCoche — inicio" className="shrink-0">
+      <div className="wrap flex h-[68px] items-center justify-between gap-3">
+        <Link href="/" aria-label="BabyCoche — inicio" className="shrink-0 whitespace-nowrap">
           <Logo dark={dark} />
         </Link>
 
-        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Principal">
-          {HEADER_MAIN_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`rounded-full px-3.5 py-2 text-[0.9rem] font-semibold transition ${
-                dark
-                  ? "text-white/90 hover:bg-white/10 hover:text-white"
-                  : "text-bc-ink hover:bg-bc-sky-soft hover:text-bc-sky-deep"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Principal">
+          {HEADER_MAIN_LINKS.map((item) => {
+            const collapseAtMid =
+              item.href === "/category/resenas/"
+                ? "hidden min-[1440px]:inline-flex"
+                : item.href === "/category/viajar/"
+                  ? "hidden xl:inline-flex"
+                  : "inline-flex";
 
-          <div ref={dropdownRef} className="relative ml-1">
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`${collapseAtMid} shrink-0 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.84rem] font-semibold transition xl:px-3 xl:text-[0.88rem] ${
+                  dark
+                    ? "text-white/90 hover:bg-white/10 hover:text-white"
+                    : "text-bc-ink hover:bg-bc-sky-soft hover:text-bc-sky-deep"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+
+          <div ref={dropdownRef} className="relative ml-1 shrink-0">
             <button
               type="button"
               onClick={() => setGuidesOpen((v) => !v)}
               aria-expanded={guidesOpen}
               aria-haspopup="true"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[0.9rem] font-semibold transition cursor-pointer ${
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-[0.84rem] font-semibold transition xl:text-[0.88rem] ${
                 dark
                   ? "border-white/25 text-white hover:bg-white/10"
                   : "border-[var(--line)] text-bc-ink hover:border-bc-sky hover:text-bc-sky-deep"
@@ -87,7 +96,7 @@ export default function Header({ variant = "light" }: { variant?: "light" | "dar
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2.2"
-                className={`h-4 w-4 transition-transform ${guidesOpen ? "rotate-180" : ""}`}
+                className={`h-4 w-4 shrink-0 transition-transform ${guidesOpen ? "rotate-180" : ""}`}
                 aria-hidden
               >
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
@@ -118,7 +127,7 @@ export default function Header({ variant = "light" }: { variant?: "light" | "dar
                     </Link>
                   ))}
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-[var(--line)] pt-3 px-2 text-xs">
+                <div className="mt-3 flex items-center justify-between border-t border-[var(--line)] px-2 pt-3 text-xs">
                   <Link
                     href="/herramientas/"
                     onClick={() => setGuidesOpen(false)}
@@ -139,17 +148,18 @@ export default function Header({ variant = "light" }: { variant?: "light" | "dar
           </div>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/herramientas/selector-de-cochecito/"
-            className="btn btn-sky !px-4 !py-2 text-xs sm:text-sm"
+            className="btn btn-sky shrink-0 whitespace-nowrap !px-3.5 !py-2 text-xs xl:!px-4 xl:text-sm"
           >
-            Selector de cochecito
+            <span className="lg:inline xl:hidden">Selector</span>
+            <span className="hidden xl:inline">Selector de cochecito</span>
           </Link>
 
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full xl:hidden cursor-pointer"
+            className="grid h-10 w-10 cursor-pointer place-items-center rounded-full lg:hidden"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -163,7 +173,7 @@ export default function Header({ variant = "light" }: { variant?: "light" | "dar
 
       {open && (
         <nav
-          className="wrap max-h-[82vh] overflow-y-auto border-t border-[var(--line)] bg-white pb-6 pt-3 text-bc-ink xl:hidden"
+          className="wrap max-h-[82vh] overflow-y-auto border-t border-[var(--line)] bg-white pb-6 pt-3 text-bc-ink lg:hidden"
           aria-label="Móvil"
         >
           <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">

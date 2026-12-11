@@ -1,0 +1,126 @@
+{
+ "drafts": 722,
+ "accepted": 707,
+ "rejected": [
+  {
+   "slug": "resena-cybex-e-priam",
+   "src": "B.jsonl:31",
+   "primaryKeyword": "cybex e priam opiniones",
+   "reasons": [
+    "duplica intención de resena-cybex-priam (1.00)"
+   ]
+  },
+  {
+   "slug": "resena-inglesina-aptica-xt",
+   "src": "B.jsonl:41",
+   "primaryKeyword": "inglesina aptica xt opiniones",
+   "reasons": [
+    "duplica intención de resena-inglesina-aptica (1.00)"
+   ]
+  },
+  {
+   "slug": "cochecito-2-en-1-vs-3-en-1-diferencias",
+   "src": "C.jsonl:15",
+   "primaryKeyword": "cochecito 2 en 1 vs 3 en 1 cual conviene",
+   "reasons": [
+    "colisión WP /curiosidades/que-es-un-cochecito-3-en-1/ (0.38)"
+   ]
+  },
+  {
+   "slug": "pasear-con-recien-nacido-al-atardecer-o-de-noche",
+   "src": "D.jsonl:148",
+   "primaryKeyword": "sacar a pasear a un recién nacido de noche o al atardecer",
+   "reasons": [
+    "colisión WP /curiosidades/cuando-sacar-a-pasear-a-un-recien-nacido/ (0.57)"
+   ]
+  },
+  {
+   "slug": "rutina-de-paseo-diario-y-regulacion-sueno-recien-nacido",
+   "src": "D.jsonl:149",
+   "primaryKeyword": "rutina de paseo para regular el sueño del recién nacido",
+   "reasons": [
+    "colisión WP /recien-nacido/cual-es-la-rutina-de-un-bebe-recien-nacido/ (0.33)"
+   ]
+  },
+  {
+   "slug": "cuando-posponer-paseo-recien-nacido-senales-alerta",
+   "src": "D.jsonl:150",
+   "primaryKeyword": "cuándo NO sacar a pasear a un recién nacido",
+   "reasons": [
+    "colisión WP /curiosidades/cuando-sacar-a-pasear-a-un-recien-nacido/ (0.44)"
+   ]
+  },
+  {
+   "slug": "pasear-con-recien-nacido-con-viento-fuerte",
+   "src": "D.jsonl:172",
+   "primaryKeyword": "sacar a pasear a un recién nacido con viento",
+   "reasons": [
+    "colisión WP /curiosidades/cuando-sacar-a-pasear-a-un-recien-nacido/ (0.57)"
+   ]
+  },
+  {
+   "slug": "pasear-con-recien-nacido-en-frio-extremo-o-heladas",
+   "src": "D.jsonl:176",
+   "primaryKeyword": "sacar a pasear recién nacido con temperaturas bajo cero",
+   "reasons": [
+    "colisión WP /curiosidades/cuando-sacar-a-pasear-a-un-recien-nacido/ (0.36)"
+   ]
+  },
+  {
+   "slug": "salir-con-recien-nacido-y-el-manejo-del-colico-al-aire-libre",
+   "src": "D.jsonl:190",
+   "primaryKeyword": "sacar a pasear al recién nacido para calmar los cólicos",
+   "reasons": [
+    "colisión WP /curiosidades/cuando-sacar-a-pasear-a-un-recien-nacido/ (0.33)"
+   ]
+  },
+  {
+   "slug": "pasear-con-recien-nacido-cuando-tiene-mocos-o-resfriado",
+   "src": "D.jsonl:203",
+   "primaryKeyword": "se puede sacar a pasear a un recién nacido con mocos",
+   "reasons": [
+    "colisión WP /curiosidades/cuando-sacar-a-pasear-a-un-recien-nacido/ (0.44)"
+   ]
+  },
+  {
+   "slug": "primer-paseo-al-pediatra-desde-el-hospital-como-ir",
+   "src": "D.jsonl:204",
+   "primaryKeyword": "cómo llevar al recién nacido a la primera revisión del pediatra",
+   "reasons": [
+    "colisión WP /recien-nacido/cuando-llevar-a-un-recien-nacido-al-pediatra/ (0.33)"
+   ]
+  },
+  {
+   "slug": "beneficios-de-la-luz-natural-y-aire-libre-en-el-recien-nacido",
+   "src": "D.jsonl:208",
+   "primaryKeyword": "beneficios de sacar a pasear al recién nacido al aire libre",
+   "reasons": [
+    "colisión WP /curiosidades/cuando-sacar-a-pasear-a-un-recien-nacido/ (0.40)"
+   ]
+  },
+  {
+   "slug": "coche-3-en-1-vs-2-en-1-mas-silla-de-coche-aparte",
+   "src": "D.jsonl:215",
+   "primaryKeyword": "cochecito 3 en 1 o 2 en 1 más silla de coche aparte",
+   "reasons": [
+    "colisión WP /curiosidades/que-es-un-cochecito-3-en-1/ (0.33)"
+   ]
+  },
+  {
+   "slug": "silla-de-coche-desde-el-nacimiento-fija-vs-portabebe",
+   "src": "D.jsonl:219",
+   "primaryKeyword": "silla de coche desde recién nacido fija o portabebés grupo 0",
+   "reasons": [
+    "colisión WP /curiosidades/coche-para-bebe-recien-nacido/ (0.25)"
+   ]
+  },
+  {
+   "slug": "cuando-quitar-el-reductor-de-recien-nacido-de-la-silla",
+   "src": "D.jsonl:258",
+   "primaryKeyword": "cuándo quitar el reductor de recién nacido de la silla de coche",
+   "reasons": [
+    "colisión WP /curiosidades/coche-para-bebe-recien-nacido/ (0.38)"
+   ]
+  }
+ ]
+}

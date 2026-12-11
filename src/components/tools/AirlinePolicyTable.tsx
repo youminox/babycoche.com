@@ -82,8 +82,12 @@ export default function AirlinePolicyTable({
       </div>
 
       {/* Tabla con scroll horizontal en móvil */}
-      <figure className="overflow-x-auto rounded-2xl border border-[var(--line)] bg-white shadow-xs">
-        <table className="w-full min-w-[820px] border-collapse text-left text-sm">
+      <div className="bc-table-outer">
+        <p className="bc-table-hint" aria-hidden="true">
+          Desliza para ver más →
+        </p>
+        <figure className="bc-table-wrap shadow-xs">
+          <table className="w-full min-w-[820px] border-collapse text-left text-sm">
           <thead>
             <tr className="bg-bc-sky-soft font-display text-bc-ink">
               <th className="px-4 py-3.5 font-bold">Aerolínea</th>
@@ -152,6 +156,7 @@ export default function AirlinePolicyTable({
           </tbody>
         </table>
       </figure>
+      </div>
     </div>
   );
 }

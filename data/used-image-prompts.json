@@ -1,0 +1,39 @@
+{
+ "max": 20,
+ "apiCalls": 2,
+ "images": [
+  {
+   "slug": "mejores-carritos-de-bebe-3-en-1",
+   "prompt": "Photograph of a modern 3-in-1 travel system pram with bassinet, in a seaside promenade with a low stone wall, undefined, eye-level three-quarter view, soft morning light",
+   "setting": "a seaside promenade with a low stone wall",
+   "light": "soft morning light",
+   "angle": "eye-level three-quarter view",
+   "subject": "a modern 3-in-1 travel system pram with bassinet",
+   "signature": "a seaside promenade with a low stone wall|soft morning light|eye-level three-quarter view",
+   "alt": "Coche de bebé 3 en 1 en un paseo marítimo",
+   "model": "gpt-image-2.5-flare",
+   "quality": "low",
+   "bytes": 40474,
+   "w": 1200,
+   "h": 675,
+   "createdAt": "2026-12-11T19:52:40.732Z"
+  },
+  {
+   "slug": "sacos-de-abrigo-universales-para-silla-de-paseo",
+   "prompt": "Photograph of a cosy padded footmuff fitted on a stroller seat, in a snowy park path in winter, a parent pushing the stroller, face out of frame, low angle from wheel height, cool blue-hour ambient light",
+   "setting": "a snowy park path in winter",
+   "light": "cool blue-hour ambient light",
+   "angle": "low angle from wheel height",
+   "people": "a parent pushing the stroller, face out of frame",
+   "subject": "a cosy padded footmuff fitted on a stroller seat",
+   "signature": "a snowy park path in winter|cool blue-hour ambient light|low angle from wheel height",
+   "alt": "Saco de abrigo en una silla de paseo en un parque nevado en invierno",
+   "model": "gpt-image-2.5-flare",
+   "quality": "low",
+   "bytes": 48386,
+   "w": 1200,
+   "h": 675,
+   "createdAt": "2026-12-11T19:52:54.610Z"
+  }
+ ]
+}

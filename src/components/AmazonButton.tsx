@@ -13,7 +13,7 @@ export default function AmazonButton({
   queryUS,
   asinES,
   asinUS,
-  label = "Ver precio en Amazon",
+  label = "Ver en Amazon",
   className = "btn btn-sky text-sm",
   showStoreName = false,
 }: {
@@ -33,6 +33,10 @@ export default function AmazonButton({
 
   const href = buildAmazonUrl({ queryES, queryUS, asinES, asinUS }, region);
   const storeText = region === "ES" ? "Amazon.es" : "Amazon.com";
+  const cleanedLabel = label.replace(/\s+en\s+Amazon$/i, "").trim();
+  const displayLabel = showStoreName
+    ? `${cleanedLabel || "Ver"} en ${storeText}`
+    : label;
 
   return (
     <a
@@ -41,7 +45,7 @@ export default function AmazonButton({
       rel="nofollow sponsored noopener noreferrer"
       className={className}
     >
-      <span>{showStoreName ? `${label} (${storeText})` : label}</span>
+      <span>{displayLabel}</span>
       <ExternalIcon className="h-4 w-4 shrink-0" />
     </a>
   );

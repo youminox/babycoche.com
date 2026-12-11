@@ -56,9 +56,9 @@ function buildPrompt(item, attempt = 0) {
   for (let k = 0; k < 400; k++, h++) {
     const setting = SETTINGS[h % SETTINGS.length];
     if (usedSettings.has(setting) && usedSettings.size < SETTINGS.length) continue; // un entorno distinto por imagen
-    const light = LIGHT[(h >> 3) % LIGHT.length];
-    const angle = ANGLE[(h >> 5) % ANGLE.length];
-    const people = PEOPLE[(h >> 7) % PEOPLE.length];
+    const light = LIGHT[(h >>> 3) % LIGHT.length];
+    const angle = ANGLE[(h >>> 5) % ANGLE.length];
+    const people = PEOPLE[(h >>> 7) % PEOPLE.length];
     const signature = `${setting}|${light}|${angle}`;
     if (usedSigs.has(signature)) continue;
     const subject = item.imageSubject || `a modern ${item.cluster?.includes('gemel') ? 'side-by-side double (twin) stroller' : 'baby stroller'} related to: ${item.primaryKeyword}`;

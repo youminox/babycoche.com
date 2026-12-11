@@ -225,10 +225,10 @@ export function sanitizeArticleHtml(rawHtml: string): string {
     const abs = path.join(PUBLIC_DIR, src.replace(/^\//, ""));
     return fs.existsSync(abs) ? m : "";
   });
-  // Envolver tablas sueltas en <figure class="bc-table-wrap"> para scroll horizontal en móvil
+  // Envolver tablas sueltas en .bc-table-outer + .bc-table-wrap para scroll horizontal y aviso en móvil
   h = h.replace(/(<figure[^>]*>[\s\S]*?<\/figure>)|(<table\b[\s\S]*?<\/table>)/gi, (match, fig, tbl) => {
     if (fig) return fig;
-    return `<figure class="bc-table-wrap">${tbl}</figure>`;
+    return `<div class="bc-table-outer"><p class="bc-table-hint" aria-hidden="true">Desliza para ver más →</p><figure class="bc-table-wrap">${tbl}</figure></div>`;
   });
   // Añadir clase related-inline a los <aside> sin clase para consistencia visual
   h = h.replace(/<aside(?![^>]*class=)([^>]*)>/gi, '<aside class="related-inline"$1>');

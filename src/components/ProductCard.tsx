@@ -117,7 +117,7 @@ export default function ProductCard({
           queryUS={product.query}
           asinES={product.asinES}
           asinUS={product.asinUS}
-          label="Ver precio en Amazon"
+          label="Ver"
           className="btn btn-sky text-sm"
           showStoreName
         />

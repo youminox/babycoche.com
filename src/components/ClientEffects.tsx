@@ -6,7 +6,7 @@ export default function ClientEffects() {
   useEffect(() => {
     document.documentElement.classList.add("js");
 
-    const revealInView = (el: Element) => {
+    const revealEl = (el: Element) => {
       el.classList.add("is-in");
     };
 
@@ -14,31 +14,76 @@ export default function ClientEffects() {
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            revealInView(e.target);
+            revealEl(e.target);
             io.unobserve(e.target);
           }
         }
       },
-      { rootMargin: "0px 0px -6% 0px" }
+      { rootMargin: "0px 0px 15% 0px", threshold: 0 }
     );
 
-    const scan = () => {
+    const scanReveals = () => {
       const vh = window.innerHeight || 900;
       document
         .querySelectorAll("[data-reveal]:not(.is-in), .split:not(.is-in)")
         .forEach((el) => {
           const rect = el.getBoundingClientRect();
-          if (rect.top < vh * 0.98) {
-            revealInView(el);
+          if (rect.top < vh * 1.15) {
+            revealEl(el);
           } else {
             io.observe(el);
           }
         });
     };
 
-    scan();
-    const mo = new MutationObserver(scan);
+    const updateTables = () => {
+      document.querySelectorAll<HTMLElement>(".bc-table-outer").forEach((outer) => {
+        const scroller = outer.querySelector<HTMLElement>(".bc-table-wrap");
+        if (!scroller) return;
+        const canScroll = scroller.scrollWidth > scroller.clientWidth + 2;
+        outer.classList.toggle("is-scrollable", canScroll);
+        const atEnd =
+          !canScroll ||
+          scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 4;
+        outer.classList.toggle("is-scrolled-end", atEnd);
+
+        if (!scroller.dataset.bcBound) {
+          scroller.dataset.bcBound = "1";
+          scroller.addEventListener(
+            "scroll",
+            () => {
+              const end =
+                scroller.scrollLeft + scroller.clientWidth >=
+                scroller.scrollWidth - 4;
+              outer.classList.toggle("is-scrolled-end", end);
+            },
+            { passive: true }
+          );
+        }
+      });
+    };
+
+    scanReveals();
+    updateTables();
+
+    const safetyTimer = setTimeout(() => {
+      document
+        .querySelectorAll("[data-reveal]:not(.is-in), .split:not(.is-in)")
+        .forEach(revealEl);
+    }, 2500);
+
+    const mo = new MutationObserver(() => {
+      scanReveals();
+      updateTables();
+    });
     mo.observe(document.body, { childList: true, subtree: true });
+
+    const onScrollOrResize = () => {
+      scanReveals();
+      updateTables();
+    };
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
 
     const fine =
       window.matchMedia("(pointer: fine)").matches &&
@@ -57,8 +102,11 @@ export default function ClientEffects() {
 
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
+      clearTimeout(safetyTimer);
       io.disconnect();
       mo.disconnect();
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
       window.removeEventListener("pointermove", onMove);
     };
   }, []);

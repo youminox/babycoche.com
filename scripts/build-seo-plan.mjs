@@ -15,7 +15,7 @@ const TARGET = { transactional: 250, informational: 450 };
 
 const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const STOP = new Set('de la el los las un una unos unas y en para con del al a que por como se su sus tu tus mi es o sin sobre lo mas muy bebe bebes guia completa todo saber cual cuales cuando donde hay entre desde hasta'.split(' '));
-const tokens = (s) => new Set(norm(s.replace(/-/g, ' ')).split(' ').filter((w) => w.length > 2 && !STOP.has(w)));
+const tokens = (s) => new Set(norm(s.replace(/-/g, ' ')).split(' ').filter((w) => (w.length > 2 || /^\d+$/.test(w)) && !STOP.has(w)));
 const jac = (A, B) => { if (!A.size || !B.size) return 0; let i = 0; for (const x of A) if (B.has(x)) i++; return i / (A.size + B.size - i); };
 const contains = (small, big) => small.size >= 3 && [...small].every((w) => big.has(w));
 
@@ -55,7 +55,7 @@ for (const d of drafts) {
   }
   for (const a of accepted) {
     const j = jac(kOnly, a._kt);
-    if (j >= 0.7 || (kOnly.size >= 2 && [...kOnly].join(' ') === [...a._kt].join(' '))) { reasons.push(`duplica intención de ${a.slug} (${j.toFixed(2)})`); break; }
+    if (j >= 0.85 || (kOnly.size >= 2 && [...kOnly].join(' ') === [...a._kt].join(' '))) { reasons.push(`duplica intención de ${a.slug} (${j.toFixed(2)})`); break; }
   }
   if (type === 'transactional') for (const p of pc) { if (jac(kt, p.t) >= 0.6) { reasons.push(`canibaliza paseocompacto ${p.s}`); break; } }
   for (const p of pb) { if (jac(kt, p.t) >= 0.65) { reasons.push(`canibaliza paseandobebe ${p.s}`); break; } }

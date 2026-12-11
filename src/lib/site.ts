@@ -17,6 +17,10 @@ export const AMAZON_DISCLOSURE =
 
 export const PER_PAGE = 10;
 
+export function pluralize(count: number, singular: string, plural: string): string {
+  return `${count} ${count === 1 ? singular : plural}`;
+}
+
 export interface NavCategoryItem {
   slug: string;
   name: string;
