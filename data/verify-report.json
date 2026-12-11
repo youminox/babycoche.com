@@ -1,0 +1,15 @@
+{
+ "summary": {
+  "checkedAt": "2026-12-11T19:42:26.666Z",
+  "base": "http://localhost:3123",
+  "total": 1103,
+  "ok200": 368,
+  "ok301": 735,
+  "failed": 0,
+  "brokenInternalLinks": 0,
+  "sitemapMissing": 0
+ },
+ "failed": [],
+ "brokenLinks": [],
+ "sitemapMissing": []
+}

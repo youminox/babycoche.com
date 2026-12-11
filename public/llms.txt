@@ -1,0 +1,22 @@
+# BabyCoche (babycoche.com)
+
+> Sitio editorial en español dedicado a ayudar a madres y padres a elegir, comparar y usar coches de bebé, sillas de paseo, cochecitos gemelares, sillas de coche y equipamiento para viajar con bebés.
+
+## Titular y contacto
+- Propietario: Carlos Lingan Borja (Lima, Perú)
+- Contacto: info@charlielingan.com
+- Idioma: Español (es)
+
+## Secciones principales
+- Silos temáticos (`/category/<slug>/`): Coches de bebé, Sillas de paseo, Reseñas, Comparativas, Gemelos, Accesorios, Seguridad y normativa, Sillas de coche, Viajar, Recién nacido y Curiosidades.
+- Herramientas gratuitas (`/herramientas/`):
+  - Selector de cochecito ideal: `/herramientas/selector-de-cochecito/`
+  - Calculadora de etapas capazo, silla y retención i-Size: `/herramientas/calculadora-etapas-capazo-silla/`
+  - Comprobador de maletero vs plegado: `/herramientas/maletero-vs-plegado/`
+  - Políticas de aerolíneas para viajar con bebé: `/herramientas/politicas-aerolineas-bebe/`
+- Páginas editoriales y legales: `/metodologia-editorial/`, `/aviso-de-afiliados/`, `/author/babycoche-com/`, `/aviso-legal/`, `/privacy-policy/`, `/politica-de-cookies/`, `/terminos-y-condiciones/`, `/hola-hablamos/`.
+
+## Criterios editoriales
+- Referencia a normativas verificables: EN 1888-1 / EN 1888-2 para cochecitos, ECE R129 (i-Size) / R44 y FMVSS 213 para retención infantil, ergonomía neonatal (reclinado plano ≥ 175° para recién nacidos) y arnés de 5 puntos.
+- Sin valoraciones inventadas ni precios ficticios.
+- Divulgación de afiliación: enlaces de Amazon Associates con etiquetas `charlielingan-21` (amazon.es) y `charlielingan-20` (amazon.com).

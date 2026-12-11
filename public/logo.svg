@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" fill="none" role="img" aria-label="BabyCoche">
+  <rect x="2" y="4" width="40" height="40" rx="12" fill="#2b8fd6"/>
+  <path d="M12 18h14l4 9H13l-2-9zm0 0-2-5H7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 18c0-5 4-8 9-8 1.5 5 0 8-2 8" fill="#5fc9a8" opacity="0.9"/>
+  <circle cx="15" cy="33" r="3" fill="#fff8ee"/>
+  <circle cx="29" cy="33" r="3" fill="#fff8ee"/>
+  <text x="52" y="31" font-family="Outfit, system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#14243a" letter-spacing="-0.6">Baby<tspan fill="#2b8fd6">Coche</tspan></text>
+</svg>

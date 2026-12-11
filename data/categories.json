@@ -1,0 +1,13 @@
+[
+  {"slug":"coches-de-bebe","name":"Coches de bebé","short":"Cochecitos 2 en 1, 3 en 1, travel systems y capazos: cómo elegir, comparar y mantener el coche de tu bebé.","isNew":true,"order":1,"color":"sky","icon":"stroller"},
+  {"slug":"sillas-de-paseo","name":"Sillas de paseo","short":"Sillas de paseo urbanas y de uso diario: reclinado, reversibilidad, peso máximo y plegado explicados con datos.","isNew":true,"order":2,"color":"mint","icon":"buggy"},
+  {"slug":"resenas","name":"Reseñas","short":"Análisis a fondo de modelos y marcas: medidas, peso, límites de carga, pros y contras reales.","isNew":false,"order":3,"color":"coral","icon":"star"},
+  {"slug":"comparativas","name":"Comparativas","short":"Modelo contra modelo y tablas técnicas para decidir rápido sin perder detalle.","isNew":true,"order":4,"color":"sky","icon":"compare"},
+  {"slug":"gemelos","name":"Gemelos","short":"Coches gemelares, logística de paseo con dos bebés y todo sobre el embarazo y la crianza de gemelos.","isNew":false,"order":5,"color":"mint","icon":"twins"},
+  {"slug":"accesorios","name":"Accesorios","short":"Sacos, sombrillas, bolsos, organizadores y complementos que mejoran cada paseo.","isNew":true,"order":6,"color":"coral","icon":"bag"},
+  {"slug":"seguridad-y-normativa","name":"Seguridad y normativa","short":"EN 1888, ECE R129 i-Size, arneses y ergonomía neonatal explicados sin tecnicismos innecesarios.","isNew":true,"order":7,"color":"sky","icon":"shield"},
+  {"slug":"sillas-de-coche","name":"Sillas de coche","short":"Guías informativas sobre retención infantil: grupos, i-Size, ISOFIX y contramarcha.","isNew":true,"order":8,"color":"mint","icon":"carseat"},
+  {"slug":"viajar","name":"Viajar","short":"Viajar con bebé en avión, coche, tren o autobús: políticas de aerolíneas, documentos y trucos probados.","isNew":false,"order":9,"color":"coral","icon":"plane"},
+  {"slug":"recien-nacido","name":"Recién nacido","short":"Primeras semanas, salidas a la calle, sueño, alimentación y cuidados del recién nacido.","isNew":false,"order":10,"color":"sky","icon":"baby"},
+  {"slug":"curiosidades","name":"Curiosidades","short":"Desarrollo del bebé, sentidos, sueño y datos sorprendentes de los primeros meses.","isNew":false,"order":11,"color":"mint","icon":"spark"}
+]

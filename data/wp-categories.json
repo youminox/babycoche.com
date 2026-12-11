@@ -1,0 +1,56 @@
+[
+ {
+  "id": 1,
+  "slug": "blog",
+  "name": "Blog",
+  "parent": "",
+  "description": "Your blog category",
+  "postsOriginal": 0,
+  "postsLive": 0
+ },
+ {
+  "id": 4,
+  "slug": "curiosidades",
+  "name": "Curiosidades",
+  "parent": "",
+  "description": "",
+  "postsOriginal": 282,
+  "postsLive": 72
+ },
+ {
+  "id": 6,
+  "slug": "gemelos",
+  "name": "Gemelos",
+  "parent": "",
+  "description": "",
+  "postsOriginal": 79,
+  "postsLive": 79
+ },
+ {
+  "id": 7,
+  "slug": "recien-nacido",
+  "name": "Recién Nacido",
+  "parent": "",
+  "description": "",
+  "postsOriginal": 267,
+  "postsLive": 77
+ },
+ {
+  "id": 3,
+  "slug": "resenas",
+  "name": "Reseñas",
+  "parent": "",
+  "description": "",
+  "postsOriginal": 3,
+  "postsLive": 3
+ },
+ {
+  "id": 5,
+  "slug": "viajar",
+  "name": "Viajar",
+  "parent": "",
+  "description": "",
+  "postsOriginal": 253,
+  "postsLive": 69
+ }
+]
