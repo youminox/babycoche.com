@@ -1,0 +1,14 @@
+{
+ "batch": 11,
+ "closedAt": "2026-12-11T20:54:38.238Z",
+ "ok": 25,
+ "failed": [],
+ "warnings": [
+  {
+   "slug": "carriolas-sit-and-stand-hermanos",
+   "warnings": [
+    "posible texto en inglés"
+   ]
+  }
+ ]
+}

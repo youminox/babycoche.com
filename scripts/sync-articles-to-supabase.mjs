@@ -15,7 +15,16 @@ const rows = index.map((a) => ({
   featured_image: a.image ? `https://babycoche.com${a.image.src}` : null, read_time: `${a.readingMinutes} min`,
   search_text: [a.primaryKeyword, a.title, a.excerpt, a.slug.replace(/-/g, ' ')].filter(Boolean).join(' '),
 }));
-const r = await fetch('https://ehwjvuhbimqakvzqbvvg.supabase.co/functions/v1/babycoche-sync', {
-  method: 'POST', headers: { 'content-type': 'application/json', 'x-bc-token': TOKEN }, body: JSON.stringify({ rows, deactivateMissing: true }),
-});
-console.log(r.status, await r.text());
+const CHUNK = 500;
+let totalUpserted = 0;
+for (let i = 0; i < rows.length; i += CHUNK) {
+  const slice = rows.slice(i, i + CHUNK);
+  const r = await fetch('https://ehwjvuhbimqakvzqbvvg.supabase.co/functions/v1/babycoche-sync', {
+    method: 'POST', headers: { 'content-type': 'application/json', 'x-bc-token': TOKEN }, body: JSON.stringify({ rows: slice, deactivateMissing: false }),
+  });
+  const text = await r.text();
+  console.log(`chunk ${i / CHUNK + 1} (${slice.length}):`, r.status, text);
+  if (!r.ok) process.exit(1);
+  try { totalUpserted += JSON.parse(text).upserted || 0; } catch {}
+}
+console.log(`Total sincronizado: ${totalUpserted}/${rows.length}`);

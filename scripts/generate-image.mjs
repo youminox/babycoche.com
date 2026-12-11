@@ -13,7 +13,7 @@ import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_TOTAL_IMAGES = 20; // tope de la primera parte del encargo
-const MAX_BYTES = 100 * 1024;
+const MAX_BYTES = 95 * 1000; // margen bajo 100 KB
 const ENDPOINT = 'https://ehwjvuhbimqakvzqbvvg.supabase.co/functions/v1/babycoche-images';
 const OUT_DIR = path.join(ROOT, 'public', 'img', 'articulos');
 const LOG = path.join(ROOT, 'data', 'used-image-prompts.json');
