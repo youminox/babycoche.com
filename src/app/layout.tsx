@@ -105,6 +105,9 @@ export default function RootLayout({
                 founder: {
                   "@type": "Person",
                   name: OWNER_SHORT,
+                  alternateName: "Charlie Lingan",
+                  url: `${SITE_URL}/carlos-eden-lingan-borja/`,
+                  sameAs: ["https://charlielingan.com"],
                 },
                 address: {
                   "@type": "PostalAddress",

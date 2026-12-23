@@ -2,8 +2,8 @@ export const SITE_URL = "https://babycoche.com";
 export const SITE_NAME = "BabyCoche";
 export const SITE_TAGLINE = "Guías prácticas, comparativas y herramientas para elegir coche de bebé";
 
-export const OWNER_NAME = "CARLOS LINGAN BORJA";
-export const OWNER_SHORT = "Carlos Lingan Borja";
+export const OWNER_NAME = "CARLOS EDEN LINGAN BORJA";
+export const OWNER_SHORT = "Carlos Eden Lingan Borja";
 export const OWNER_LOCATION = "Lima, Perú";
 export const OWNER_EMAIL = "info@charlielingan.com";
 

@@ -6,7 +6,7 @@ import { OWNER_EMAIL, OWNER_LOCATION, OWNER_NAME, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Términos y condiciones de uso | BabyCoche" },
   description:
-    "Condiciones generales de uso de los contenidos y herramientas interactivas de babycoche.com, propiedad de Carlos Lingan Borja.",
+    "Condiciones generales de uso de los contenidos y herramientas interactivas de babycoche.com, propiedad de Carlos Eden Lingan Borja.",
   alternates: { canonical: `${SITE_URL}/terminos-y-condiciones/` },
 };
 

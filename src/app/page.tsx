@@ -56,7 +56,7 @@ const HOME_FAQS = [
   },
   {
     q: "¿Cómo financia BabyCoche sus guías y herramientas?",
-    a: "BabyCoche es un medio independiente propiedad de Carlos Lingan Borja. Participamos en el programa de afiliados de Amazon (Amazon.es y Amazon.com) y mostramos anuncios automáticos de Google AdSense, sin cobrar a fabricantes por reseñas ni alterar criterios técnicos.",
+    a: "BabyCoche es un medio independiente propiedad de Carlos Eden Lingan Borja. Participamos en el programa de afiliados de Amazon (Amazon.es y Amazon.com) y mostramos anuncios automáticos de Google AdSense, sin cobrar a fabricantes por reseñas ni alterar criterios técnicos.",
   },
 ];
 

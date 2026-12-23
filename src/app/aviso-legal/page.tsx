@@ -6,7 +6,7 @@ import { OWNER_EMAIL, OWNER_LOCATION, OWNER_NAME, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Aviso legal | BabyCoche" },
   description:
-    "Aviso legal e información identificativa de babycoche.com, titularidad de Carlos Lingan Borja (Lima, Perú).",
+    "Aviso legal e información identificativa de babycoche.com, titularidad de Carlos Eden Lingan Borja (Lima, Perú).",
   alternates: { canonical: `${SITE_URL}/aviso-legal/` },
 };
 

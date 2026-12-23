@@ -111,8 +111,17 @@ export default function Footer() {
       </div>
 
       <div className="mt-8 border-t border-white/10">
-        <div className="wrap flex flex-col gap-3 py-6 text-xs text-white/60 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} babycoche.com · Todos los derechos reservados.</p>
+        <div className="wrap flex flex-col gap-3 py-6 text-xs text-white/65 md:flex-row md:items-center md:justify-between">
+          <p>
+            © {new Date().getFullYear()} babycoche.com · Esta web es Propiedad de{" "}
+            <Link
+              href="/carlos-eden-lingan-borja/"
+              className="font-semibold text-bc-mint hover:underline"
+            >
+              CARLOS EDEN LINGAN BORJA
+            </Link>
+            .
+          </p>
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Legal e institucional">
             {LEGAL_LINKS.map((l) => (
               <Link key={l.href} href={l.href} className="hover:text-white">

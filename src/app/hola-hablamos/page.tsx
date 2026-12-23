@@ -4,9 +4,9 @@ import { getWpPageDoc } from "@/lib/content";
 import { OWNER_EMAIL, OWNER_LOCATION, OWNER_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "¡Hola! ¿Hablamos? Sobre Carlos Lingan Borja | BabyCoche" },
+  title: { absolute: "¡Hola! ¿Hablamos? Sobre Carlos Eden Lingan Borja | BabyCoche" },
   description:
-    "Conoce al titular y fundador de babycoche.com, Carlos Lingan Borja (Lima, Perú), y cómo contactar con el equipo editorial.",
+    "Conoce al titular y fundador de babycoche.com, Carlos Eden Lingan Borja (Lima, Perú), y cómo contactar con el equipo editorial.",
   alternates: { canonical: `${SITE_URL}/hola-hablamos/` },
 };
 
@@ -24,7 +24,7 @@ export default function HolaHablamosPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/img/charlie-lingan.webp"
-          alt="Carlos Lingan Borja, fundador de BabyCoche"
+          alt="Carlos Eden Lingan Borja, fundador de BabyCoche"
           width={160}
           height={160}
           loading="lazy"

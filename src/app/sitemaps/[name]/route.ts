@@ -62,6 +62,7 @@ export async function GET(
   if (name === "paginas.xml") {
     const pages = [
       "/",
+      "/carlos-eden-lingan-borja/",
       "/author/babycoche-com/",
       "/herramientas/",
       "/herramientas/selector-de-cochecito/",
