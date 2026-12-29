@@ -13,6 +13,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site";
+import AmazonClickTracker from "./AmazonClickTracker";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -128,6 +129,7 @@ export default function RootLayout({
         <Script id="ga4-init" strategy="lazyOnload">
           {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${GA_MEASUREMENT_ID}');`}
         </Script>
+              <AmazonClickTracker />
       </body>
     </html>
   );
