@@ -2,8 +2,13 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  AmazonStoreRegion,
+  detectUserAmazonRegion,
+} from "@/lib/amazon";
 import { CHAT_ENDPOINT, OPEN_CHAT_EVENT } from "@/lib/chat-constants";
-import { CategoryIcon } from "./Icons";
+import { AMAZON_DISCLOSURE } from "@/lib/site";
+import { CategoryIcon, ExternalIcon } from "./Icons";
 
 interface ChatArticleCard {
   slug: string;
@@ -14,10 +19,30 @@ interface ChatArticleCard {
   readTime?: string;
 }
 
+interface ChatProductCard {
+  id?: string;
+  asin?: string | null;
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  url: string;
+  image_url?: string | null;
+  price_display?: string | null;
+  list_price_display?: string | null;
+  savings_percentage?: number | null;
+  in_stock?: boolean;
+  is_out_of_stock?: boolean;
+  live?: boolean;
+  region?: AmazonStoreRegion;
+  cta_label?: string;
+  fetched_at?: string | null;
+}
+
 interface ChatMsg {
   role: "user" | "assistant";
   content: string;
   articles?: ChatArticleCard[];
+  products?: ChatProductCard[];
   options?: string[];
 }
 
@@ -46,6 +71,25 @@ function getOrCreateVisitorId(): string {
   }
 }
 
+function ChatProductImage({ src, alt }: { src?: string | null; alt: string }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!src || failed) return null;
+
+  return (
+    <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[var(--line)] bg-white p-1">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className="h-full w-full object-contain"
+      />
+    </div>
+  );
+}
+
 export default function ChatWidget({
   defaultOpen = false,
   initialPrompt = "",
@@ -55,6 +99,7 @@ export default function ChatWidget({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const [enabled, setEnabled] = useState(true);
+  const [region, setRegion] = useState<AmazonStoreRegion>("ES");
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMsg[]>([
     { role: "assistant", content: DEFAULT_WELCOME, options: INITIAL_SUGGESTIONS },
@@ -64,6 +109,10 @@ export default function ChatWidget({
   const configLoadedRef = useRef(false);
   const sentInitialPromptRef = useRef(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setRegion(detectUserAmazonRegion());
+  }, []);
 
   const loadConfig = useCallback(() => {
     if (configLoadedRef.current) return;
@@ -111,6 +160,9 @@ export default function ChatWidget({
       if (!trimmed || loading) return;
       loadConfig();
 
+      const detectedRegion = detectUserAmazonRegion();
+      setRegion(detectedRegion);
+
       const nextMessages: ChatMsg[] = [...messages, { role: "user", content: trimmed }];
       setMessages(nextMessages);
       setInput("");
@@ -125,6 +177,7 @@ export default function ChatWidget({
             message: trimmed,
             session_id: sessionId,
             visitor_id: visitorId,
+            region: detectedRegion,
             page_url:
               typeof window !== "undefined"
                 ? window.location.href
@@ -150,6 +203,9 @@ export default function ChatWidget({
             "En este momento no pude procesar tu consulta. Puedes explorar nuestras guías y herramientas desde el menú superior.",
           articles: Array.isArray(data.recommended_articles)
             ? data.recommended_articles
+            : [],
+          products: Array.isArray(data.recommended_products)
+            ? data.recommended_products
             : [],
           options: Array.isArray(data.suggested_options)
             ? data.suggested_options
@@ -236,6 +292,27 @@ export default function ChatWidget({
     }
   };
 
+  const trackProductClick = (prod: ChatProductCard) => {
+    try {
+      fetch(CHAT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "track_click",
+          session_id: sessionId,
+          visitor_id: getOrCreateVisitorId(),
+          article_slug: prod.asin || prod.id || "amazon-product",
+          article_title: prod.title,
+          category: "amazon-chat-product",
+          target_url: prod.url,
+          page_url: window.location.href,
+        }),
+      }).catch(() => {});
+    } catch {
+      /* ignore */
+    }
+  };
+
   if (!enabled) return null;
 
   return (
@@ -244,7 +321,7 @@ export default function ChatWidget({
         <div
           role="dialog"
           aria-label="Asistente BabyCoche"
-          className="mb-3 flex max-h-[75vh] w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-white shadow-2xl sm:w-[390px]"
+          className="mb-3 flex max-h-[78vh] w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-white shadow-2xl sm:w-[400px]"
         >
           <div className="flex items-center justify-between bg-gradient-to-r from-bc-ink-2 to-bc-sky-deep px-5 py-4 text-white">
             <div className="flex items-center gap-3">
@@ -256,7 +333,7 @@ export default function ChatWidget({
                   Asistente BabyCoche
                 </p>
                 <p className="m-0 text-[11px] text-white/75">
-                  Guías de paseo y viaje · En español
+                  Guías de paseo y viaje · {region === "ES" ? "Amazon.es" : "Amazon.com"}
                 </p>
               </div>
             </div>
@@ -287,6 +364,100 @@ export default function ChatWidget({
                 >
                   {m.content}
                 </div>
+
+                {m.products && m.products.length > 0 && (
+                  <div className="mt-2 w-full max-w-[94%] space-y-2">
+                    <p className="px-1 text-[10px] font-extrabold uppercase tracking-wider text-bc-sky-deep">
+                      Opciones en {region === "ES" ? "Amazon.es" : "Amazon.com"}
+                    </p>
+                    {m.products.slice(0, 3).map((prod, pIdx) => {
+                      const showLiveEsPrice =
+                        prod.live === true &&
+                        prod.region === "ES" &&
+                        Boolean(prod.price_display);
+                      const hasSavings =
+                        showLiveEsPrice &&
+                        typeof prod.savings_percentage === "number" &&
+                        prod.savings_percentage > 0;
+
+                      return (
+                        <div
+                          key={prod.asin || prod.id || `${prod.url}-${pIdx}`}
+                          className="rounded-xl border border-[#bed9ee] bg-white p-2.5 shadow-2xs"
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <ChatProductImage
+                              src={prod.image_url}
+                              alt={prod.title}
+                            />
+                            <div className="min-w-0 flex-1">
+                              {prod.badge && (
+                                <span className="inline-block rounded-full bg-bc-sky-soft px-2 py-0.5 text-[10px] font-bold text-bc-sky-deep">
+                                  {prod.badge}
+                                </span>
+                              )}
+                              <p className="mt-1 line-clamp-2 font-display text-xs font-extrabold leading-snug text-bc-ink">
+                                {prod.title}
+                              </p>
+
+                              {showLiveEsPrice && (
+                                <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                                  <span className="font-display text-sm font-extrabold text-bc-ink">
+                                    {prod.price_display}
+                                  </span>
+                                  {prod.list_price_display &&
+                                    prod.list_price_display !==
+                                      prod.price_display && (
+                                      <span className="text-[10px] text-[var(--muted)] line-through">
+                                        {prod.list_price_display}
+                                      </span>
+                                    )}
+                                  {hasSavings && (
+                                    <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                                      -{prod.savings_percentage}%
+                                    </span>
+                                  )}
+                                  {prod.in_stock && !prod.is_out_of_stock && (
+                                    <span className="text-[10px] font-bold text-emerald-700">
+                                      ✓ En stock
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+
+                              {prod.live === true &&
+                                prod.region === "ES" &&
+                                prod.is_out_of_stock && (
+                                  <span className="mt-1 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                                    Temporalmente sin stock
+                                  </span>
+                                )}
+
+                              <a
+                                href={prod.url}
+                                target="_blank"
+                                rel="nofollow sponsored noopener noreferrer"
+                                onClick={() => trackProductClick(prod)}
+                                className="mt-2 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-bc-sky-deep px-2.5 py-1.5 text-[11px] font-bold text-white no-underline transition hover:bg-bc-ink-2"
+                              >
+                                <span>
+                                  {prod.cta_label ||
+                                    (prod.region === "US"
+                                      ? "Ver en Amazon.com"
+                                      : "Ver en Amazon.es")}
+                                </span>
+                                <ExternalIcon className="h-3 w-3 shrink-0" />
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                    <p className="px-1 text-[10px] leading-snug text-[var(--muted)]">
+                      {AMAZON_DISCLOSURE}
+                    </p>
+                  </div>
+                )}
 
                 {m.articles && m.articles.length > 0 && (
                   <div className="mt-2 w-full max-w-[92%] space-y-1.5">

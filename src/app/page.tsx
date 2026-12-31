@@ -5,9 +5,11 @@ import Footer from "@/components/Footer";
 import ReadingProgress from "@/components/ReadingProgress";
 import SplitHeading from "@/components/SplitHeading";
 import ArticleCard from "@/components/ArticleCard";
+import AmazonBox from "@/components/AmazonBox";
 import OpenChatButton from "@/components/OpenChatButton";
 import { JsonLd } from "@/components/Breadcrumbs";
 import { ArrowRightIcon, CategoryIcon, CheckIcon } from "@/components/Icons";
+import { BABYCOCHE_CATALOG } from "@/lib/amazon";
 import {
   getArticlesByCategory,
   getArticlesWithImage,
@@ -377,6 +379,20 @@ export default function HomePage() {
               })}
             </div>
           </div>
+        </section>
+
+        {/* 4b. Vitrina Amazon de coches de bebé estrella */}
+        <section className="wrap py-6">
+          <AmazonBox
+            variant="showcase"
+            sectionTitle="Coches de bebé estrella en Amazon"
+            sectionSubtitle="Selección práctica de sistemas 3 en 1, cochecitos urbanos 2 en 1 y sillas ultraligeras de cabina con enlaces actualizados según tu tienda."
+            products={[
+              BABYCOCHE_CATALOG.STROLLER_3IN1,
+              BABYCOCHE_CATALOG.STROLLER_2IN1_URBAN,
+              BABYCOCHE_CATALOG.BUGGY_CABIN,
+            ]}
+          />
         </section>
 
         {/* 5. Bloque de 4 herramientas interactivas */}
